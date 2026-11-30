@@ -44,7 +44,10 @@ export function useVaultData() {
         setLoadedKey(key)
       })
       .catch(() => {
-        if (active) setError(true)
+        if (!active) return
+        setLoadedUserId(user.uid)
+        setLoadedKey(key)
+        setError(true)
       })
       .finally(() => {
         if (active) setLoading(false)
