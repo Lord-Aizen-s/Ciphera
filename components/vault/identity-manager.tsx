@@ -116,7 +116,7 @@ export function IdentityManager() {
         <Input aria-label="Search email identities" placeholder="Search names, emails, categories..." value={search} onChange={(event) => setSearch(event.target.value)} className="pl-9" />
       </div>
 
-      {error && <p role="alert" className="text-sm text-destructive">Could not load your encrypted vault data. Try refreshing this page.</p>}
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {visibleIdentities.length === 0 ? (
         <Card><CardContent className="flex flex-col items-center gap-3 p-10 text-center">
           <span className="flex size-12 items-center justify-center rounded-full bg-secondary"><AtSign className="size-5 text-muted-foreground" aria-hidden /></span>

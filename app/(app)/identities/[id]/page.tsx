@@ -31,7 +31,7 @@ export default function IdentityDetailPage() {
   }, [accounts, search, tagFilter])
 
   if (loading) return <div className="flex min-h-60 items-center justify-center"><Spinner className="size-5" /></div>
-  if (error) return <section className="mx-auto max-w-4xl px-4 py-8"><p role="alert" className="text-sm text-destructive">Could not load this encrypted identity.</p></section>
+  if (error) return <section className="mx-auto max-w-4xl px-4 py-8"><p role="alert" className="text-sm text-destructive">{error}</p></section>
   if (!identity) return <section className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-8"><p>Email identity not found.</p><Button variant="outline" className="w-fit" onClick={() => router.push("/identities")}>Back to identities</Button></section>
 
   return <section className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 md:px-8 md:py-10">

@@ -38,7 +38,7 @@ export default function WebsiteAccountsPage() {
         {domain !== "unassigned" && <Button asChild variant="outline" size="sm"><a href={`https://${domain}`} target="_blank" rel="noreferrer">Open website <ExternalLink data-icon="inline-end" aria-hidden /></a></Button>}
       </header>
 
-      {error && <p role="alert" className="text-sm text-destructive">Could not load your vault. Try refreshing this page.</p>}
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {accounts.length === 0 ? (
         <Card><CardContent className="flex flex-col items-center gap-3 p-10 text-center"><KeyRound className="size-8 text-muted-foreground" aria-hidden /><h2 className="font-medium">No accounts in this group</h2><Button asChild variant="outline"><Link href="/websites">Return to websites</Link></Button></CardContent></Card>
       ) : (

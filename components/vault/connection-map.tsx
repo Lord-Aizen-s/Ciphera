@@ -180,7 +180,7 @@ export function ConnectionMap() {
         <div className="relative"><Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden /><Input aria-label="Search identities, websites, or accounts" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search names, email, websites, or accounts" className="pl-9" /></div>
         <Select value={identityFilter} onValueChange={setIdentityFilter}><SelectTrigger aria-label="Filter by email identity"><SelectValue placeholder="Filter by email identity" /></SelectTrigger><SelectContent><SelectGroup><SelectItem value="all">All email identities</SelectItem>{identities.map((identity) => <SelectItem key={identity.id} value={identity.id}>{identity.name} · {identity.email}</SelectItem>)}</SelectGroup></SelectContent></Select>
       </div>
-      {error && <p role="alert" className="text-sm text-destructive">Could not load your vault. Try refreshing this page.</p>}
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <div className="flex flex-wrap gap-2 text-sm"><Badge variant="secondary">{identities.length} identities</Badge><Badge variant="secondary">{sites.length} websites</Badge><Badge variant="secondary">{linkedCount} linked accounts</Badge><Badge variant="outline">{filteredIdentities.length + filteredSites.length} filtered nodes</Badge></div>
 
       <Card className="overflow-hidden">
