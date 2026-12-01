@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
 import toast from "react-hot-toast"
-import { ShieldCheck, Lock, KeyRound, AlertCircle, Zap, Eye, Clock } from "lucide-react"
+import { Lock, KeyRound, AlertCircle, Zap, Eye, Clock } from "lucide-react"
 import { useAuth } from "@/components/providers/auth-provider"
 import { signInWithGoogle } from "@/lib/firebase/auth"
 import { Button } from "@/components/ui/button"
@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Spinner } from "@/components/ui/spinner"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { getFirebase } from "@/lib/firebase/config"
+import { CipheraBrand } from "@/components/ciphera-brand"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -77,14 +78,8 @@ export default function LoginPage() {
 
       <div className="relative w-full max-w-md">
         {/* Logo Section */}
-        <div className="mb-8 flex flex-col items-center gap-3">
-          <div className="flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-lg">
-            <ShieldCheck className="size-6" aria-hidden />
-          </div>
-          <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight">Vaultly</h2>
-            <p className="text-xs text-muted-foreground mt-1">Your secrets, your control</p>
-          </div>
+        <div className="mb-8 flex justify-center">
+          <CipheraBrand />
         </div>
 
         <Card className="border-border/80 shadow-xl overflow-hidden">

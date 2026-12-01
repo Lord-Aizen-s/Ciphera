@@ -10,16 +10,21 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  title: "Vaultly — Secure Password Manager",
+  title: "Ciphera — Private by Design",
   description:
-    "A zero-knowledge password manager with client-side AES-256 encryption, secure PIN vault, and generator.",
+    "Ciphera keeps passwords and PINs protected with client-side encryption and private-by-design organization.",
+  icons: {
+    icon: [{ url: "/ciphera-square.png", type: "image/png" }],
+    shortcut: ["/ciphera-square.png"],
+    apple: [{ url: "/ciphera-square.png", sizes: "512x512", type: "image/png" }],
+  },
   generator: "v0.app",
 }
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f8fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b141e" },
   ],
   width: "device-width",
   initialScale: 1,

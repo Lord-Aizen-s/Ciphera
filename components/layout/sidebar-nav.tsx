@@ -11,12 +11,12 @@ import {
   AtSign,
   Share2,
   Settings,
-  ShieldCheck,
   LogOut,
   Lock,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { CipheraBrand } from "@/components/ciphera-brand"
 import { useAuth } from "@/components/providers/auth-provider"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
@@ -46,14 +46,8 @@ export function SidebarNav() {
 
   return (
     <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex">
-      <Link href="/dashboard" className="group flex items-center gap-3 px-6 py-6" aria-label="Vaultly overview">
-        <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-[0_8px_24px_-12px_color-mix(in_srgb,var(--primary)_75%,transparent)] transition-transform group-hover:rotate-[-5deg]">
-          <ShieldCheck className="size-5" aria-hidden />
-        </span>
-        <span className="min-w-0">
-          <span className="block text-[17px] font-semibold tracking-[-0.04em]">vaultly</span>
-          <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Private by design</span>
-        </span>
+      <Link href="/dashboard" className="group px-6 py-6 transition-transform group-hover:scale-[1.02]" aria-label="Ciphera overview">
+        <CipheraBrand />
       </Link>
 
       <nav className="flex flex-1 flex-col gap-7 px-3 pt-4" aria-label="Main navigation">

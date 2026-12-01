@@ -1,7 +1,7 @@
 {
   "name": "vaultly",
   "version": "2.0.0",
-  "description": "A secure, end-to-end encrypted password manager with browser extension support - Monorepo",
+  "description": "Ciphera — private-by-design password and identity manager",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -75,7 +75,7 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
         <DialogHeader>
           <DialogTitle>Import vault from backup</DialogTitle>
           <DialogDescription>
-            Upload your encrypted Vaultly export file and enter the passphrase used to create it.
+            Upload your encrypted Ciphera export file and enter the passphrase used to create it.
           </DialogDescription>
         </DialogHeader>
 
@@ -107,7 +107,7 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
               />
             </div>
             <p className="text-xs text-muted-foreground">
-              Select your vaultly-export-YYYY-MM-DD.json file
+              Select your ciphera-export-YYYY-MM-DD.json file
             </p>
           </div>
 

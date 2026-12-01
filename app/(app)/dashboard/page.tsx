@@ -100,8 +100,8 @@ export default function DashboardPage() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-base font-semibold tracking-tight">Your vault is protected</h2>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#a4d8cb]/10 px-2.5 py-1 text-[11px] font-medium text-[#7cc6b4]">
-                  <span className="size-1.5 rounded-full bg-[#a4d8cb]" aria-hidden /> End-to-end encrypted
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-ice)]/10 px-2.5 py-1 text-[11px] font-medium text-[var(--brand-ice)]">
+                  <span className="size-1.5 rounded-full bg-[var(--brand-ice)]" aria-hidden /> End-to-end encrypted
                 </span>
               </div>
               <p className="mt-1.5 max-w-xl text-sm leading-6 text-muted-foreground">Your saved details are decrypted in memory on your device. Nothing here is shared or searchable outside your vault.</p>
@@ -153,7 +153,7 @@ export default function DashboardPage() {
                   {recent.map((entry) => (
                     <li key={`${entry.type}-${entry.id}`}>
                       <Link href={entry.href} className="group flex min-w-0 items-center gap-3 px-4 py-3.5 transition-colors hover:bg-accent/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-5">
-                        {entry.type === "password" ? <FaviconImage url={entry.url} siteName={entry.title} size={40} /> : <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#f08cb8]/10 text-[#f08cb8]"><Hash className="size-4" aria-hidden /></div>}
+                        {entry.type === "password" ? <FaviconImage url={entry.url} siteName={entry.title} size={40} /> : <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-cyan)]/10 text-[var(--brand-cyan)]"><Hash className="size-4" aria-hidden /></div>}
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-medium group-hover:text-primary">{entry.title}</p>
                           <p className="truncate text-xs text-muted-foreground">{entry.subtitle || "No account label"}</p>
@@ -177,7 +177,7 @@ export default function DashboardPage() {
               <div className="mt-5">
                 <div className="flex items-end justify-between gap-3">
                   <p className="text-2xl font-semibold tracking-tight">{weakCount === 0 ? "Looking good" : "Worth a look"}</p>
-                  <span className={`text-sm font-medium ${weakCount ? "text-[#f08cb8]" : "text-[#a4d8cb]"}`}>{weakCount} to review</span>
+                  <span className={`text-sm font-medium ${weakCount ? "text-[var(--brand-cyan)]" : "text-[var(--brand-ice)]"}`}>{weakCount} to review</span>
                 </div>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{weakCount === 0 ? "No weak passwords detected by your current strength check." : "A few saved passwords may benefit from an update."}</p>
                 {weakCount > 0 && <Button asChild variant="outline" size="sm" className="mt-4 rounded-lg"><Link href="/passwords">Review passwords <ArrowUpRight className="ml-1 size-3.5" aria-hidden /></Link></Button>}
@@ -198,7 +198,7 @@ export default function DashboardPage() {
 }
 
 function Metric({ label, value, icon, tone = "default" }: { label: string; value?: number; icon: React.ReactNode; tone?: "default" | "good" | "warn" }) {
-  const toneClass = tone === "good" ? "text-[#a4d8cb]" : tone === "warn" ? "text-[#f08cb8]" : "text-primary"
+  const toneClass = tone === "good" ? "text-[var(--brand-ice)]" : tone === "warn" ? "text-[var(--brand-cyan)]" : "text-primary"
   return (
     <div className="flex flex-col items-start gap-2 px-4 first:pl-0 last:pr-0 sm:px-6">
       <div className={`flex items-center gap-1.5 text-[11px] text-muted-foreground ${toneClass}`}><span>{icon}</span><span className="whitespace-nowrap">{label}</span></div>
