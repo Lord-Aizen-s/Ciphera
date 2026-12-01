@@ -31,8 +31,8 @@ export async function decryptVaultFile(
   try {
     const fileJson = JSON.parse(fileContent)
 
-    if (fileJson.format !== "vaultly-export") {
-      throw new Error("Invalid file format. Must be a Vaultly export file.")
+    if (fileJson.format !== "ciphera-export" && fileJson.format !== "vaultly-export") {
+      throw new Error("Invalid file format. Must be a Ciphera export file.")
     }
 
     if (fileJson.version !== 1) {

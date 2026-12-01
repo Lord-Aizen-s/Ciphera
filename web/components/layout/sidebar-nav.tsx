@@ -8,13 +8,13 @@ import {
   Hash,
   Wand2,
   Settings,
-  ShieldCheck,
   LogOut,
   Lock,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/components/providers/auth-provider"
+import { CipheraBrand } from "@/components/ciphera-brand"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 const items = [
@@ -31,11 +31,8 @@ export function SidebarNav() {
 
   return (
     <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground md:flex">
-      <div className="flex items-center gap-2 px-5 py-5">
-        <div className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-          <ShieldCheck className="size-4" aria-hidden />
-        </div>
-        <span className="text-lg font-semibold tracking-tight">Vaultly</span>
+      <div className="px-5 py-5">
+        <CipheraBrand />
       </div>
 
       <nav className="flex flex-1 flex-col gap-1 px-3" aria-label="Main navigation">
